@@ -1,141 +1,124 @@
 # XAUUSD Premium Signal System 🥇
 
-**Institutional-grade signal generator untuk XAUUSD (Gold) — dengan validasi AI-human loop, free data sources, news-aware, single TP/SL premium.**
+**7-Layer institutional-grade signal generator untuk XAUUSD (Gold) — validasi AI-human loop, free data sources, news-aware, single TP/SL premium.**
 
-## 📊 Arsitektur 8-Layer
+## 📊 Arsitektur 7-Layer
 
 ```
-LAYER 1: Data Ingestion    → Yahoo Finance, Alpha Vantage, GoldAPI, dll
-LAYER 2: Technical Engine  → SMC, Classical, Market Profile, Multi-TF
-LAYER 3: News & Fundamental → Economic Calendar, Sentiment, Impact Scoring
-LAYER 4: Signal Generation → 5 Strategi + Confluence Engine (min score 75/100)
-LAYER 5: Risk Management   → Single TP/SL, Fixed Fractional, Max 1.5% Risk
-LAYER 6: AI Validation     → Human-AI Loop Validation sebelum sinyal dikirim
-LAYER 7: Delivery          → Premium Telegram Format
-LAYER 8: Performance       → Tracking, Metrics, Monthly Proof
+Layer 1: Data Ingestion    → Yahoo Finance, Alpha Vantage, GoldAPI, News
+Layer 2: Technical Engine  → SMC, Classical Indicators, Market Profile, Multi-TF
+Layer 3: Fundamental       → Economic Calendar, Sentiment Analysis, Impact Scoring
+Layer 4: Signal Generation → 5 Strategi + Confluence Engine (min score 75/100)
+Layer 5: Risk Management   → Single TP/SL, Fixed Fractional, Max 1.5% Risk
+Layer 6: AI Validation     → Human-AI Loop — validasi sebelum sinyal dikirim
+Layer 7: Delivery & Track  → Telegram Premium + Performance Tracker + Laporan
 ```
 
 ## 🚀 Quick Install
 
 ```bash
-# Clone repo
 git clone https://github.com/Abdul786-crypto/xauusd-premium-signals.git
 cd xauusd-premium-signals
-
-# Install dependencies
-chmod +x setup.sh
 ./setup.sh
-```
-
-## 🔧 Setup Config
-
-Copy `.env.example` ke `.env` dan isi API keys:
-
-```bash
 cp .env.example .env
-nano .env
+# Isi API keys di .env
+python src/main.py --once
 ```
 
-### Required API Keys (Free Tier):
-| Service | Sign Up | Keperluan |
-|---|---|---|
-| Alpha Vantage | [alphavantage.co](https://www.alphavantage.co/support/#api-key) | Harga XAUUSD |
-| GoldAPI.io | [goldapi.io](https://www.goldapi.io/) | Spot Gold |
-| NewsAPI | [newsapi.org](https://newsapi.org/) | Gold News |
-| GNews | [gnews.io](https://gnews.io/) | News Alternatif |
-| Telegram Bot | [@BotFather](https://t.me/BotFather) | Kirim Sinyal |
+## 📋 Perintah
 
-## 🏗️ Struktur Project
+| Perintah | Fungsi |
+|---|---|
+| `python main.py` | Mode kontinu (scan tiap 15 menit) |
+| `python main.py --once` | Scan satu kali |
+| `python main.py --weekly` | Generate laporan mingguan |
+| `python main.py --monthly` | Generate laporan bulanan |
+| `python main.py --exit <id> <price> <reason>` | Catat TP hit / SL hit |
+
+### Mencatat TP/SL Hit
+```bash
+# Contoh: sinyal XAU-20250717-01 kena TP di 2367.80
+python scripts/update_exit.py XAU-20250717-01 2367.80 TP_HIT
+
+# Contoh: sinyal kena SL
+python scripts/update_exit.py XAU-20250717-01 2338.20 SL_HIT
+```
+
+## 📊 Laporan Performa
+
+### Mingguan (tiap hari Senin)
+```
+╔═══════════════════════════════════════════╗
+║  📊 XAUUSD — LAPORAN MINGGUAN            ║
+║  14 July 2026 — 20 July 2026             ║
+╚═══════════════════════════════════════════╝
+📈 RINGKASAN:
+   Total Sinyal      : 12
+   ✅ TP Hit         : 8
+   ❌ SL Hit         : 3
+   Win Rate          : 72.7%
+   Total Pips        : +245.3 pips
+```
+
+### Bulanan (tiap tanggal 1)
+```
+╔═══════════════════════════════════════════╗
+║  📊 XAUUSD — LAPORAN BULANAN             ║
+║  July 2026                               ║
+╚═══════════════════════════════════════════╝
+📆 RINCIAN PER MINGGU:
+   Minggu 1: 10 sinyal | 7W/2L | WR 77.8% | +180.2 pips
+   Minggu 2: 8 sinyal | 5W/3L | WR 62.5% | +95.1 pips
+   
+🏆 TERBAIK: XAU-20260714-03 | +85.3 pips
+📉 TERBURUK: XAU-20260716-07 | -62.1 pips
+```
+
+## 🏗️ Struktur Project (7 Layer)
 
 ```
 xauusd-premium-signals/
 ├── src/
-│   ├── main.py                          # Entry point utama
-│   ├── layer1_data/                     # Data Ingestion
-│   │   ├── data_ingestion.py            # Orchestrator data
-│   │   ├── yahoo_source.py              # Yahoo Finance connector
-│   │   ├── alpha_vantage_source.py      # Alpha Vantage connector
-│   │   ├── goldapi_source.py            # GoldAPI connector
-│   │   └── news_sources.py              # News & Calendar scraper
-│   ├── layer2_technical/                # Technical Analysis
-│   │   ├── market_structure.py          # BOS/CHOCH detector
-│   │   ├── smc_engine.py                # OB, FVG, Liquidity
-│   │   ├── classical_indicators.py      # EMA, RSI, MACD, BB
-│   │   ├── market_profile.py            # TPO, VAH/VAL, POC
-│   │   └── multi_tf_engine.py           # Multi-TF confluence
-│   ├── layer3_fundamental/              # Fundamental
-│   │   ├── economic_calendar.py         # Calendar scraper
-│   │   ├── news_sentiment.py            # NLP scoring
-│   │   └── impact_scoring.py           # Surprise index
-│   ├── layer4_signal/                   # Signal Generation
-│   │   ├── strategies.py                # 5 strategy suite
-│   │   ├── confluence_engine.py         # Composite scoring
-│   │   └── signal_generator.py          # Final signal builder
-│   ├── layer5_risk/                     # Risk Management
-│   │   ├── risk_engine.py               # SL/TP/position calc
-│   │   └── position_sizing.py           # Kelly/Fixed Fractional
-│   ├── layer6_validation/              # AI Validation
-│   │   └── ai_validator.py             # Human-AI loop prompt
-│   ├── layer7_delivery/                 # Telegram Delivery
-│   │   └── telegram_bot.py             # Premium format sender
-│   └── layer8_tracking/                 # Performance
-│       ├── performance_tracker.py       # Trade journal
-│       └── reporting.py                 # Monthly stats
+│   ├── main.py                  ← Entry point
+│   ├── layer1_data/             ← Data Ingestion
+│   ├── layer2_technical/        ← SMC + Classical + Market Profile
+│   ├── layer3_fundamental/      ← Calendar + Sentiment
+│   ├── layer4_signal/           ← 5 Strategi + Confluence
+│   ├── layer5_risk/             ← SL/TP/Position Sizing
+│   ├── layer6_validation/       ← AI Validation Loop
+│   └── layer7_delivery/         ← Telegram + Tracking + Laporan
 ├── scripts/
-│   ├── scan_now.py                      # One-shot scan
-│   ├── daily_prep.py                    # Morning prep
-│   └── weekly_report.py                 # Weekly summary
-├── tests/
-├── config.yaml                          # All configuration
-├── .env.example                         # Template env
-├── requirements.txt                     # Python deps
-└── setup.sh                             # Auto-installer
+│   ├── scan_now.py              ← Scan satu kali
+│   ├── daily_prep.py            ← Persiapan harian
+│   ├── weekly_report.py         ← Laporan mingguan
+│   ├── monthly_report.py        ← Laporan bulanan
+│   └── update_exit.py           ← Catat TP/SL hit
+├── config.yaml                  ← Semua konfigurasi
+├── setup.sh                     ← Auto-installer
+└── requirements.txt             ← Python dependencies
 ```
 
-## 🔄 Pipeline Aliran Data
+## 📈 Scoring System
 
-```
-Data Sources → L1 Data Ingestion → L2 Technical Engine ─┐
-                                                          ├─→ L4 Signal Generator → L5 Risk → L6 AI Validation
-News/Calendar → L3 Fundamental Engine ───────────────────┘                              │
-                                                                                        ↓
-                                                                              L7 Telegram Delivery
-                                                                                        │
-                                                                              L8 Performance Tracking
-```
-
-## 📈 Cara Penggunaan
-
-### Real-time Mode (default):
-```bash
-python src/main.py
-```
-Menjalankan siklus scan setiap 15 menit, kirim sinyal ke Telegram.
-
-### One-shot Scan:
-```bash
-python scripts/scan_now.py
-```
-Scan kondisi pasar saat ini dan tampilkan sinyal kandidat.
-
-### Daily Prep:
-```bash
-python scripts/daily_prep.py
-```
-Generate level-level harian, kalender berita, dan bias.
-
-## 📊 Scoring System
-
-| Score Range | Kualitas | Action |
+| Score | Kualitas | Action |
 |---|---|---|
-| 85-100 | 🔥 Premium | Sinyal siap kirim |
+| 85-100 | 🔥 Premium | Sinyal langsung kirim |
 | 75-84 | ✅ Good | Validasi AI dulu |
 | 60-74 | ⏳ Wait | Tunggu konfirmasi |
 | <60 | ❌ Skip | Tidak ada sinyal |
 
-## 📜 Lisensi
+## 🛡️ Risk Management
 
-Proprietary — untuk penggunaan pribadi. Tidak untuk redistribusi komersial.
+- **Max Risk:** 1.5% per trade
+- **Max Concurrent:** 3 trades
+- **Min R:R:** 1:2.5
+- **Default R:R:** 1:3.0
+- **Single SL:** Beyond structure level + ATR buffer
+- **Single TP:** Next major structure level
+
+## 🔧 Konfigurasi
+
+Semua parameter bisa diatur di `config.yaml`. API keys di `.env`.
 
 ---
 
