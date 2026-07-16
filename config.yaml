@@ -1,0 +1,103 @@
+# ═══════════════════════════════════════════════
+# XAUUSD Premium Signal System — Configuration
+# ═══════════════════════════════════════════════
+
+symbol: "XAUUSD"
+
+# ── Data Sources ──────────────────────────────
+sources:
+  primary: "yfinance"
+  fallback:
+    - "alphavantage"
+    - "twelvedata"
+    - "goldapi"
+  api_keys:
+    alpha_vantage: "${ALPHA_VANTAGE_API_KEY}"
+    goldapi: "${GOLDAPI_KEY}"
+    newsapi: "${NEWSAPI_KEY}"
+    gnews: "${GNEWS_API_KEY}"
+
+# ── Timeframes ────────────────────────────────
+timeframes:
+  - "M5"
+  - "M15"
+  - "H1"
+  - "H4"
+  - "D1"
+
+# ── Confluence Engine ─────────────────────────
+confluence:
+  min_score: 75
+  min_direction_agreement: 4  # out of 5 strategies
+  min_active_strategies: 3
+  news_alignment_bonus: 10
+
+# ── Strategy Weights ──────────────────────────
+strategy_weights:
+  smc_structure: 30
+  trend_following: 25
+  mean_reversion: 15
+  news_momentum: 20
+  session_liquidity: 10
+
+# ── Risk Management ───────────────────────────
+risk:
+  max_risk_pct: 1.5        # per trade
+  max_concurrent: 3
+  min_rr: 2.5              # minimum risk:reward
+  default_rr: 3.0
+  sl_buffer_atr_multiple: 1.5
+  trail_after_rr: 1.5      # trail to BE after this R multiple
+
+# ── Entry Logic ───────────────────────────────
+entry:
+  limit_at_ob: true
+  market_on_cho_ch: true
+  stop_on_structure_break: true
+
+# ── Telegram ──────────────────────────────────
+telegram:
+  bot_token: "${TELEGRAM_BOT_TOKEN}"
+  channel_id: "@xauusd_premium_signals"
+  format: "premium"
+  send_analysis_chart: false
+
+# ── AI Validation ─────────────────────────────
+ai_validation:
+  enabled: true
+  threshold: 75
+  max_calls_per_day: 10
+  require_human_approval: true
+
+# ── Scheduling ────────────────────────────────
+schedule:
+  scan_interval_minutes: 15
+  news_watch_interval_minutes: 5
+  session_scans_utc:
+    - "07:00"   # London Open
+    - "12:00"   # NY Open
+    - "13:00"   # NY Active
+    - "17:00"   # NY Close
+  daily_prep_utc: "06:00"
+  weekly_report_day: "Monday"
+
+# ── News Events ───────────────────────────────
+news:
+  high_impact_events:
+    - "NFP"
+    - "CPI"
+    - "FOMC"
+    - "Core PCE"
+    - "GDP"
+    - "ISM"
+    - "Unemployment Rate"
+    - "Retail Sales"
+    - "PPI"
+  watch_before_minutes: 30
+  watch_after_minutes: 60
+
+# ── Performance Tracking ─────────────────────
+tracking:
+  log_file: "data/trade_log.csv"
+  monthly_report: true
+  export_metrics: true

@@ -1,0 +1,32 @@
+# ═══════════════════════════════════════════════
+# XAUUSD Premium Signal System — Dependencies
+# ═══════════════════════════════════════════════
+
+# ── Data ─────────────────────────────────────
+yfinance>=0.2.30
+alpha-vantage>=2.3.1
+pandas>=2.0.0
+numpy>=1.24.0
+
+# ── Technical Analysis ───────────────────────
+ta-lib>=0.4.28
+pandas-ta>=0.3.14b0
+
+# ── Web Scraping & API ───────────────────────
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+feedparser>=6.0.0
+
+# ── NLP / Sentiment ──────────────────────────
+textblob>=0.17.1
+
+# ── Telegram ─────────────────────────────────
+python-telegram-bot>=20.0
+
+# ── Utils ────────────────────────────────────
+python-dotenv>=1.0.0
+pyyaml>=6.0
+rich>=13.0.0          # pretty console output
+schedule>=1.2.0       # cron-like scheduling
+colorama>=0.4.6
