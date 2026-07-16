@@ -1,125 +1,156 @@
-# XAUUSD Premium Signal System 🥇
+# 🔥 XAUUSD SIGNAL SYSTEM v2.0
 
-**7-Layer institutional-grade signal generator untuk XAUUSD (Gold) — validasi AI-human loop, free data sources, news-aware, single TP/SL premium.**
+**7-Layer institutional-grade signal generator untuk XAUUSD (Gold).**  
+Adaptive Risk Engine · Excellent Proof Validation · R:R Superior
+
+---
 
 ## 📊 Arsitektur 7-Layer
 
 ```
-Layer 1: Data Ingestion    → Yahoo Finance, Alpha Vantage, GoldAPI, News
-Layer 2: Technical Engine  → SMC, Classical Indicators, Market Profile, Multi-TF
-Layer 3: Fundamental       → Economic Calendar, Sentiment Analysis, Impact Scoring
-Layer 4: Signal Generation → 5 Strategi + Confluence Engine (min score 75/100)
-Layer 5: Risk Management   → Single TP/SL, Fixed Fractional, Max 1.5% Risk
-Layer 6: AI Validation     → Human-AI Loop — validasi sebelum sinyal dikirim
-Layer 7: Delivery & Track  → Telegram Premium + Performance Tracker + Laporan
+Layer 1: Data              → Yahoo Finance, Alpha Vantage, GoldAPI, News
+Layer 2: Technical         → SMC, Classical, Market Profile, Multi-TF
+Layer 3: Fundamental       → Calendar, Sentiment, Impact Scoring
+Layer 4: Signal Generation → 5 Strategi + Confluence Engine
+Layer 5: Adaptive Risk     → SL/TP/R:R dinamis sesuai konteks pasar 🧠
+Layer 6: Validation        → 🔥 Excellent Proof (dalam & cepat)
+Layer 7: Delivery & Track  → Telegram + Tracking TP/SL + Laporan
 ```
-
-## 🚀 Quick Install
-
-```bash
-git clone https://github.com/Abdul786-crypto/xauusd-premium-signals.git
-cd xauusd-premium-signals
-./setup.sh
-cp .env.example .env
-# Isi API keys di .env
-python src/main.py --once
-```
-
-## 📋 Perintah
-
-| Perintah | Fungsi |
-|---|---|
-| `python main.py` | Mode kontinu (scan tiap 15 menit) |
-| `python main.py --once` | Scan satu kali |
-| `python main.py --weekly` | Generate laporan mingguan |
-| `python main.py --monthly` | Generate laporan bulanan |
-| `python main.py --exit <id> <price> <reason>` | Catat TP hit / SL hit |
-
-### Mencatat TP/SL Hit
-```bash
-# Contoh: sinyal XAU-20250717-01 kena TP di 2367.80
-python scripts/update_exit.py XAU-20250717-01 2367.80 TP_HIT
-
-# Contoh: sinyal kena SL
-python scripts/update_exit.py XAU-20250717-01 2338.20 SL_HIT
-```
-
-## 📊 Laporan Performa
-
-### Mingguan (tiap hari Senin)
-```
-╔═══════════════════════════════════════════╗
-║  📊 XAUUSD — LAPORAN MINGGUAN            ║
-║  14 July 2026 — 20 July 2026             ║
-╚═══════════════════════════════════════════╝
-📈 RINGKASAN:
-   Total Sinyal      : 12
-   ✅ TP Hit         : 8
-   ❌ SL Hit         : 3
-   Win Rate          : 72.7%
-   Total Pips        : +245.3 pips
-```
-
-### Bulanan (tiap tanggal 1)
-```
-╔═══════════════════════════════════════════╗
-║  📊 XAUUSD — LAPORAN BULANAN             ║
-║  July 2026                               ║
-╚═══════════════════════════════════════════╝
-📆 RINCIAN PER MINGGU:
-   Minggu 1: 10 sinyal | 7W/2L | WR 77.8% | +180.2 pips
-   Minggu 2: 8 sinyal | 5W/3L | WR 62.5% | +95.1 pips
-   
-🏆 TERBAIK: XAU-20260714-03 | +85.3 pips
-📉 TERBURUK: XAU-20260716-07 | -62.1 pips
-```
-
-## 🏗️ Struktur Project (7 Layer)
-
-```
-xauusd-premium-signals/
-├── src/
-│   ├── main.py                  ← Entry point
-│   ├── layer1_data/             ← Data Ingestion
-│   ├── layer2_technical/        ← SMC + Classical + Market Profile
-│   ├── layer3_fundamental/      ← Calendar + Sentiment
-│   ├── layer4_signal/           ← 5 Strategi + Confluence
-│   ├── layer5_risk/             ← SL/TP/Position Sizing
-│   ├── layer6_validation/       ← AI Validation Loop
-│   └── layer7_delivery/         ← Telegram + Tracking + Laporan
-├── scripts/
-│   ├── scan_now.py              ← Scan satu kali
-│   ├── daily_prep.py            ← Persiapan harian
-│   ├── weekly_report.py         ← Laporan mingguan
-│   ├── monthly_report.py        ← Laporan bulanan
-│   └── update_exit.py           ← Catat TP/SL hit
-├── config.yaml                  ← Semua konfigurasi
-├── setup.sh                     ← Auto-installer
-└── requirements.txt             ← Python dependencies
-```
-
-## 📈 Scoring System
-
-| Score | Kualitas | Action |
-|---|---|---|
-| 85-100 | 🔥 Premium | Sinyal langsung kirim |
-| 75-84 | ✅ Good | Validasi AI dulu |
-| 60-74 | ⏳ Wait | Tunggu konfirmasi |
-| <60 | ❌ Skip | Tidak ada sinyal |
-
-## 🛡️ Risk Management
-
-- **Max Risk:** 1.5% per trade
-- **Max Concurrent:** 3 trades
-- **Min R:R:** 1:2.5
-- **Default R:R:** 1:3.0
-- **Single SL:** Beyond structure level + ATR buffer
-- **Single TP:** Next major structure level
-
-## 🔧 Konfigurasi
-
-Semua parameter bisa diatur di `config.yaml`. API keys di `.env`.
 
 ---
 
-**Dibuat dengan 🥇 oleh Abdul786-crypto**
+## 🔥 EXCELLENT PROOF — Istilah Baru Pengganti "Premium"
+
+Bukan sekadar ganti nama — **konsepnya berbeda**:
+
+| Aspek | Premium (dulu) | Excellent Proof (sekarang) |
+|---|---|---|
+| **Syarat** | Score ≥ 85 | Score ≥ 85 |
+| **Validasi** | ❌ Dilewati | ✅ **PALING DALAM** — 3 paralel checks |
+| **Waktu** | 0 detik (skip) | < 2 detik |
+| **Keputusan** | Langsung kirim | APPROVE / CAUTION / REJECT |
+| **Confidence** | Tidak ada | HIGH / MEDIUM / LOW |
+| **R:R** | Standar 1:3 | **Superior** — 1:3 s.d 1:5 sesuai konteks |
+
+> **"Excellent Proof = sinyal dengan skor tinggi + validasi ketat + R:R superior"**
+
+---
+
+## 🧠 Adaptive Risk Engine — Fitur Terbaru
+
+Risk yang **pintar membaca situasi pasar XAUUSD**:
+
+### Market Regime Detection
+```
+TRENDING   → R:R 1:3 – 1:5 | Risk naik 10% | Max concurrency 4
+RANGING    → R:R 1:1.5 – 2.5 | Risk turun 20% | Max concurrency 2
+VOLATILE   → R:R 1:2 – 3.5 | Risk turun 30% | SL lebih lebar
+NEUTRAL    → R:R 1:2.5 – 3 | Risk normal | Max concurrency 3
+```
+
+### Session-Aware
+```
+London/NY Overlap → Spread terendah, risk naik 20%
+Asian Session    → Noise tinggi, risk turun 20%
+News <30 menit   → SL dilebarkan otomatis
+```
+
+### R:R Superior — Dinamis
+```
+Kondisi        → Target R:R    → Contoh
+Trend kuat     → 1:4.0 – 1:5.0 → Entry 2350, SL 2338, TP 2398 (+248 pips)
+Range likuid   → 1:2.0 – 1:2.5 → Entry 2350, SL 2340, TP 2370 (+100 pips)
+Volatile+likuid → 1:3.0 – 1:3.5 → Entry 2350, SL 2330, TP 2410 (+180 pips)
+```
+
+### Position Sizing Adaptif
+```
+Base risk: 1.5%
++ Score ≥ 90       → +0.15%
++ R:R ≥ 4.0        → +0.15%
++ Volatilitas ≤ 2  → +0.10%
+- Volatilitas ≥ 4  → -0.20%
+- Ranging market   → -20%
+- Volatile market  → -30%
+```
+
+---
+
+## 📋 Cara Pakai
+
+```bash
+# Clone
+git clone https://github.com/Abdul786-crypto/xauusd-premium-signals.git
+cd xauusd-premium-signals
+./setup.sh
+
+# Scan sinyal
+python src/main.py --once
+
+# Catat hasil exit (TP/SL hit)
+python scripts/update_exit.py XAU-20250717-01 2367.80 TP_HIT
+python scripts/update_exit.py XAU-20250717-01 2338.20 SL_HIT
+
+# Laporan
+python src/main.py --weekly
+python src/main.py --monthly
+```
+
+---
+
+## 📊 Grade Sinyal
+
+| Grade | Threshold | Validasi | Tindakan |
+|---|---|---|---|
+| 🔥 **EXCELLENT PROOF** | ≥ 85/100 | **Dalam** (3 paralel checks) | Kirim + label khusus |
+| ✅ **STANDARD** | 75-84/100 | Ringan | Kirim |
+| ⏳ **HOLD** | 60-74/100 | — | Tunggu konfirmasi |
+| ❌ SKIP | < 60/100 | — | Skip |
+
+---
+
+## 📈 Contoh Output Telegram
+
+```
+━━━━━━━━━━━━━━━━━━━━━━
+🔥 EXCELLENT PROOF
+🟢 XAUUSD SIGNAL XAU-20250717-01
+━━━━━━━━━━━━━━━━━━━━━━
+📊 DIRECTION: BUY LIMIT
+💰 ENTRY: 2350.00
+🛑 SL: 2338.20 (118 pips | 1.5% Risk)
+🎯 TP: 2398.00 (480 pips | R:R 1:4.0)
+📈 RISK: 1.5% | Assessment: RENDAH
+
+📊 SCORE: 92/100 | R:R Quality: EXCELLENT
+├─ SMC Structure: 92 (H4 BULLISH CHoCH)
+├─ Trend Following: 85 (H4>H1>M15 Aligned)
+├─ News Momentum: 80 (DXY -0.4%)
+
+📊 REGIME: TRENDING | SESSION: LONDON_NY_OVERLAP
+🤖 AI: APPROVE_BUY | ✅ 3/3 checks | 🔥 Excellent Proof
+
+⏳ VALIDITY: 4 Hours
+━━━━━━━━━━━━━━━━━━━━━━
+#XAUUSD #Gold #ExcellentProof
+```
+
+---
+
+## 🔧 Update Tracking
+
+Setelah TP/SL terkena, catat hasilnya:
+
+```bash
+# TP Hit
+python scripts/update_exit.py XAU-20250717-01 2398.00 TP_HIT
+# Output: ✅ XAU-20250717-01 → TP_HIT @ 2398.0 | PnL: +480.0 pips
+
+# SL Hit  
+python scripts/update_exit.py XAU-20250717-01 2338.20 SL_HIT
+# Output: ✅ XAU-20250717-01 → SL_HIT @ 2338.2 | PnL: -118.0 pips
+```
+
+---
+
+**🔥 Excellent Proof — Bukan sekadar skor tinggi, tapi teruji.**
